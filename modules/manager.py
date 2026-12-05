@@ -45,8 +45,11 @@ def interactive_menu():
             for i, s in enumerate(servers):
                 print(f"[{i}] {s['naam']} ({s['adres']}) {s['type']}")
             # Vraag welke server verwijderd moet worden
-            idx = int(input("Index om te verwijderen: "))
-            servers.pop(idx)                 # Verwijder de gekozen server
+            invoer = input("Index om te verwijderen: ").strip()
+            if not invoer.isdigit() or int(invoer) >= len(servers):
+                print("Ongeldige index.")
+                continue
+            servers.pop(int(invoer))         # Verwijder de gekozen server
             toevoegen_servers(servers)       # Sla de bijgewerkte lijst op
 
         # Optie 3: Toon alle geregistreerde servers
