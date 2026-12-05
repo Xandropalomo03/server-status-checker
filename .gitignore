@@ -13,3 +13,7 @@ servers.json
 
 # de html pagina
 report.html
+
+# Python-cache
+__pycache__/
+*.pyc

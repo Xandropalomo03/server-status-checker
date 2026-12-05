@@ -1,3 +1,5 @@
+from html import escape
+
 # Genereert een HTML-rapport op basis van serverresultaten
 def generate_html(resultaten):
     # Probeer de HTML-template in te laden vanuit de templates-map
@@ -17,10 +19,10 @@ def generate_html(resultaten):
         # Voeg een tabelrij toe met servergegevens en status
         rows += (
             f"<tr>"
-            f"<td>{r['naam']}</td>"
-            f"<td>{r['adres']}</td>"
-            f"<td class='{kleur_klasse}'>{r['status']}</td>"
-            f"<td>{r['tijdstip']}</td>"
+            f"<td>{escape(str(r['naam']))}</td>"
+            f"<td>{escape(str(r['adres']))}</td>"
+            f"<td class='{kleur_klasse}'>{escape(str(r['status']))}</td>"
+            f"<td>{escape(str(r['tijdstip']))}</td>"
             f"</tr>\n"
         )
 
